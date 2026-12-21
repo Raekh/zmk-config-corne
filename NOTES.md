@@ -1,5 +1,13 @@
 # Notes
 
+## ZMK Studio trial
+
+Studio is enabled on the central/left Corne build. To unlock configuration changes,
+first enter the Mouse layer: hold the Base layer's `&lt 3 SPACE` key and press the
+leftmost thumb key in Media (the Mouse toggle); then press the top-left key in Mouse
+(`&studio_unlock`). Connect Studio over the USB serial interface provided by the
+`studio-rpc-usb-uart` snippet. The right/peripheral build remains unchanged.
+
 ## Build: ZMK pinned to v0.3
 
 ZMK `main` moved to Zephyr 4.1, which broke the build with `Invalid BOARD` for
