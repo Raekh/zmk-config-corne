@@ -21,57 +21,24 @@ Upgrading to Zephyr 4.1 later would need two things:
 - Port `nice-view-mod` to LVGL 9. It uses LVGL 8 APIs that were removed
   (`lv_canvas_draw_rect`, `LV_IMG_CF_TRUE_COLOR`, `lv_draw_img_dsc_init`).
 
-## Accented characters (not implemented yet)
+## Unicode accents
 
-### Problem
-The accent layer uses unicode macros (`Ctrl+Shift+U` + hex code). That only
-works in GTK/IBus apps on Linux (not Qt, terminals, some Electron apps) and not
-at all on Windows.
+The `Unicode (L)` layer uses the `zmk-unicode` module from `config/west.yml`
+and sends Unicode code points directly with `&uc`. Each accent key emits its
+lowercase code point normally and its uppercase counterpart when Shift is held.
+The configured default input mode is Linux. The Studio-visible
+`UNICODE_MODE_LINUX` and `UNICODE_MODE_WINCOMPOSE` wrappers switch between
+Linux Unicode input and Windows WinCompose input while the keyboard is in use.
 
-### Options considered
-- **US International**: rejected. It makes `'` `"` `` ` `` `^` `~` dead keys.
-- **"English (intl., with AltGr dead keys)"**: keeps quotes normal, but it only
-  exists on Linux. Windows would need a different accent layer.
-- **Windows Alt codes** (Alt+0233...): depend on NumLock and are unreliable in
-  some apps. Last resort only.
-- **EurKEY**: chosen candidate. It's based on US, keeps `'` `"` `` ` `` `^` `~`
-  as normal keys, and puts accents behind AltGr (= Right Alt, `RA(...)`).
-  It has the same AltGr positions on Linux (xkb `eu`) and Windows (v1.3).
+The host must use the standard US keyboard layout: the module types the input
+sequence as US-layout keycodes, so another layout can produce the wrong code
+points.
 
-### EurKEY mapping (checked against /usr/share/X11/xkb/symbols/eu and the official Windows v1.3 PDF)
+- **Linux:** the default mode enters `Ctrl+Shift+U`, the hexadecimal code
+  point, then Space. IBus enables Unicode input broadly across desktop apps;
+  without IBus, this mode generally works only in GTK apps.
+- **Windows:** install and run [WinCompose](https://github.com/samhocevar/wincompose).
+  Its default Right Alt compose key is used by the WinCompose mode.
 
-| Char | Keycodes to send |
-|---|---|
-| é | `RA(G)` |
-| è | `RA(F)` |
-| à | `RA(Z)` |
-| ù | `RA(H)` |
-| ç | `RA(C)` |
-| ë | `RA(E)` |
-| ï | `RA(I)` |
-| ê â ô î û | `RA(N6)` (dead circumflex), then the letter |
-| œ | `RA(P)` |
-| « » | `RA(LBKT)` / `RA(RBKT)` |
-
-Capitals: Shift + AltGr + key for the one-keystroke ones. For the circumflex,
-Shift must NOT be held during `RA(N6)` (Shift+AltGr+6 = dead caron), only on
-the letter.
-
-### Plan
-- Rebuild the "Unicode (L)" layer (layer 5) with the same characters in the
-  same positions, using the mapping above. Rename it "Accents".
-- Remove the unicode macros and `config/keys_us_international.h`.
-- Base and other layers unchanged.
-
-### OS setup (once per computer)
-- Linux: add keyboard layout "EurKEY (US)".
-- Windows: install EurKEY 1.3 from https://eurkey.steffen.bruentjen.eu/download.html
-  (unofficial installer with ARM64 support:
-  https://github.com/rpnfan/EurKey-fork-for-Windows), then select it in
-  language settings.
-- On a computer not set to EurKEY, the accent keys send the wrong thing
-  (e.g. Alt+G).
-
-### Open questions
-- Add Shift capitals (É À Ç...)?
-- Add œ « »?
+These bindings send direct code points; they are not general dead-key
+composition and do not provide arbitrary accent-plus-letter composition.

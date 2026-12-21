@@ -10,7 +10,10 @@
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 #include <behaviors/unicode.dtsi>
-#include "keys_us_international.h"
+
+&uc {
+    default-mode = <UC_MODE_LINUX>;
+};
 
 &mt {
     tapping-term-ms = <165>;
@@ -25,93 +28,6 @@
 
 / {
     macros {
-        u_cedilla: unicode {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LC(RS(U)) &kp E &kp NUMBER_7 &kp RETURN>;
-            label = "UNICODE";
-        };
-
-        u_e_acute: unicode_e_acute {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LC(RS(U)) &kp E &kp N9 &kp RETURN>;
-            label = "UNICODE_E_ACUTE";
-        };
-
-        u_e_grave: unicode_e_grave {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LC(RS(U)) &kp E &kp N8 &kp RETURN>;
-            label = "UNICODE_E_GRAVE";
-        };
-
-        u_e_circum: u_e_circum {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LC(RS(U)) &kp E &kp A &kp RETURN>;
-            label = "U_E_CIRCUM";
-            wait-ms = <0>;
-        };
-
-        u_e_trema: u_e_trema {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LC(RS(U)) &kp E &kp B &kp RETURN>;
-            label = "U_E_TREMA";
-        };
-
-        u_o_circum: u_o_circum {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LC(RS(U)) &kp F &kp N4 &kp RETURN>;
-            label = "U_O_CIRCUM";
-        };
-
-        u_i_circum: u_i_circum {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LC(RS(U)) &kp E &kp E &kp RETURN>;
-            label = "U_I_CIRCUM";
-        };
-
-        u_i_trema: u_i_trema {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LC(RS(U)) &kp E &kp F &kp RETURN>;
-            label = "U_I_TREMA";
-        };
-
-        u_a_grave: u_a_grave {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LC(RS(U)) &kp E &kp N0 &kp RETURN>;
-            label = "U_A_GRAVE";
-        };
-
-        u_u_grave: u_u_grave {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LC(RS(U)) &kp F &kp N9 &kp RETURN>;
-            label = "U_U_GRAVE";
-            wait-ms = <0>;
-        };
-
-        u_u_circum: u_u_circum {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LC(RS(U)) &kp F &kp B &kp RETURN>;
-            label = "U_U_CIRCUM";
-        };
-
-        u_a_circum: u_a_circum {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LC(RS(U)) &kp E &kp N2 &kp RETURN>;
-            label = "U_A_CIRCUM";
-            wait-ms = <0>;
-        };
-
         unicode_mode_linux: unicode_mode_linux {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -196,9 +112,9 @@
         Unicode_Linux {
             display-name = "Unicode (L)";
             bindings = <
-&trans  &trans       &trans       &u_e_circum  &kp EN_E_ACUTE  &trans         &trans  &trans    &u_cedilla  &trans    &trans  &trans
-&trans  &u_a_circum  &u_o_circum  &u_e_acute   &u_u_circum     &u_i_circum    &trans  &kp C_RW  &trans      &kp C_FF  &trans  &trans
-&trans  &u_a_grave   &u_e_trema   &u_e_grave   &u_u_grave      &u_i_trema     &trans  &trans    &trans      &trans    &trans  &trans
+&trans  &trans       &trans       &uc 0x00EA 0x00CA  &uc 0x00E9 0x00C9  &trans         &trans  &trans    &uc 0x00E7 0x00C7  &trans    &trans  &trans
+&trans  &uc 0x00E2 0x00C2  &uc 0x00F4 0x00D4  &uc 0x00E9 0x00C9  &uc 0x00FB 0x00DB  &uc 0x00EE 0x00CE  &trans  &kp C_RW  &trans      &kp C_FF  &trans  &trans
+&trans  &uc 0x00E0 0x00C0  &uc 0x00EB 0x00CB  &uc 0x00E8 0x00C8  &uc 0x00F9 0x00D9  &uc 0x00EF 0x00CF  &trans  &trans    &trans      &trans    &trans  &trans
                                   &trans       &trans          &trans         &trans  &trans    &trans
             >;
         };
