@@ -112,6 +112,20 @@
             wait-ms = <0>;
         };
 
+        unicode_mode_linux: unicode_mode_linux {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&uc UC_SET_LINUX>;
+            label = "UNICODE_MODE_LINUX";
+        };
+
+        unicode_mode_wincompose: unicode_mode_wincompose {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&uc UC_SET_WIN_COMPOSE>;
+            label = "UNICODE_MODE_WINCOMPOSE";
+        };
+
         toggle_mouse: toggle_mouse {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
