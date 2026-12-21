@@ -4,6 +4,8 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: raekh
       url-base: https://github.com/Raekh
+    - name: urob
+      url-base: https://github.com/urob
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -12,5 +14,8 @@ manifest:
     - name: nice-view-mod
       remote: raekh
       revision: main
+    - name: zmk-unicode
+      remote: urob
+      revision: v0.3
   self:
     path: config
